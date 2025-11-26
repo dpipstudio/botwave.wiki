@@ -256,7 +256,7 @@ If both client and server are working as expected, let's try to connect them tog
 <details>
 <summary><code>How do I know my server's hostname / IP address ?</code></summary>
 
-<p>To connect to your server, you'll need to know its 'location' on the internet or in your local network. There are two different situations regarding this. The first is if your server machine and client (Raspberry Pi) are on the same network (e.g., connected to the same WiFi). The other one is if your server machine is somewhere else on the internet, e.g. by using a [VPS](https://en.wikipedia.org/wiki/Virtual_private_server).</p>
+<p>To connect to your server, you'll need to know its 'location' on the internet or in your local network. There are two different situations regarding this. The first is if your server machine and client (Raspberry Pi) are on the same network (e.g., connected to the same WiFi). The other one is if your server machine is somewhere else on the internet, e.g. by using a <a href="https://en.wikipedia.org/wiki/Virtual_private_server" target="_blank">VPS</a>.</p>
 
 <details>
 <summary><h3>First case: my server and clients are on the same network </h3></summary>
