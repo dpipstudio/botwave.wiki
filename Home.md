@@ -18,5 +18,8 @@ Originally, BotWave’s primary purpose was to sync multiple Raspberry Pi client
 > [!CAUTION]
 > Before continuing, note that this software may be illegal to operate in some regions, especially in open areas. Improper use of the `CU` or `SI` may also damage your hardware. For more details, please read the header of this [file](https://github.com/dpipstudio/bw_custom/blob/main/src/bw_custom.c).
 
+> [!NOTE]
+> Please note that only Raspberry Pis 0 to 4 (zero 2 included) are supported.  
+> Raspberry pi pico and 5 (all of them) are unsupported since they don't share the same hardware used to generate a FM signal.
 
 BotWave has many more features to explore. If you’re new, we recommend starting with the [Base/Setup Guide](https://github.com/dpipstudio/botwave/wiki/Setup). Other wiki pages are available in the sidebar.

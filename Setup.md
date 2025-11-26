@@ -131,6 +131,16 @@ botwave ›
   
 
 Now that the server is running, let’s install the client.  
+
+First of all, please note that by plugging a wire (25-50cm) into the GPIO 4 of your raspberry pi, you will be able to extend the range of the signal and stabilize it.  
+
+<details>
+<summary>Example images</summary>
+<p>Raspberry Pi GPIO Layout (same for every supported rpis):
+<img src="https://raw.githubusercontent.com/dpipstudio/botwave/main/assets/gpio.png" />
+<p>Example on a pi 3:</p>
+<img src="https://raw.githubusercontent.com/dpipstudio/botwave/main/assets/example_gpio.jpg" />
+</details>
   
 The installation process is very similar, but instead of replacing `<component>` with `server`, we'll replace it with `client`. Please note that this process **might be a bit longer** since there are more things to install. It'll also depend on the performance of your Raspberry Pi. 
 
