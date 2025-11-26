@@ -95,47 +95,47 @@ BotWave Server - Help
 list
   List all connected clients
 
-start <targets> <file> [loop] [freq] [ps] [rt] [pi]
+start &lt;targets&gt; &lt;file&gt; [loop] [freq] [ps] [rt] [pi]
   Start broadcasting on client(s)
   Example: start all broadcast.wav 100.5 MyRadio
 
-stop <targets>
+stop &lt;targets&gt;
   Stop broadcasting on client(s)
   Example: stop all
 
-sstv <image_path> [mode] [output_wav] [frequency] [loop] [ps] [rt] [pi]
+sstv &lt;image_path&gt; [mode] [output_wav] [frequency] [loop] [ps] [rt] [pi]
   Convert an image into a SSTV WAV file, and then broadcast it
   Example: sstv /path/to/mycat.png Robot36 cat.wav 90 false PsPs Cutie FFFF
 
-upload <targets> <file|folder>
-  Upload a WAV file or a folder's files to client(s)
+upload &lt;targets&gt; &lt;file|folder&gt;
+  Upload a WAV file or a folder&#39;s files to client(s)
   Example: upload all broadcast.wav
   Example: upload pi1,pi2 /home/bw/lib
 
-sync <targets|folder/> <source_target|folder/>
+sync &lt;targets|folder/&gt; &lt;source_target|folder/&gt;
   Synchronize files across clients or to/from local folders
   Examples:
     sync all pi1              - Sync from pi1 to all other clients
     sync pi2,pi3 /music/      - Sync local folder to clients
     sync /backup/ pi1         - Sync from pi1 to local folder
 
-dl <targets> <url>
+dl &lt;targets&gt; &lt;url&gt;
   Request client(s) to download a file from a URL
   Example: dl all http://example.com/file.wav
 
-lf <targets>
+lf &lt;targets&gt;
   List broadcastable files on client(s)
   Example: lf all
 
-rm <targets> <filename|all>
+rm &lt;targets&gt; &lt;filename|all&gt;
   Remove a file from client(s)
   Example: rm all broadcast.wav
 
-kick <targets> [reason]
+kick &lt;targets&gt; [reason]
   Kick client(s) from the server
   Example: kick pi1 Maintenance
 
-restart <targets>
+restart &lt;targets&gt;
   Request client(s) to restart
   Example: restart all
 
@@ -143,9 +143,9 @@ handlers [filename]
   List all handlers or commands in a specific handler file
   Example: handlers
 
-< <command>
+&lt; &lt;command&gt;
   Run a shell command on the main OS
-  Example: < df -h
+  Example: &lt; df -h
 
 exit
   Exit the application
@@ -155,11 +155,11 @@ help
 
  Targets ─────────
 
-'all' - All connected clients
+&#39;all&#39; - All connected clients
 client_id - Specific client by ID
 hostname - Client by hostname
 Comma-separated list - Multiple clients
-Example: 'pi1,pi2' or 'all' or 'kitchen-pi'
+Example: &#39;pi1,pi2&#39; or &#39;all&#39; or &#39;kitchen-pi&#39; 
 </pre>
 </details>
 
