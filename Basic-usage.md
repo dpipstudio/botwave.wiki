@@ -191,11 +191,12 @@ Now that we know that we have the `botwave-client` connected, let's check what f
 The list files command is built like this: `lf <targets>`.
 
 > [!TIP]
-> 'all' - All connected clients  
-> client_id - Specific client by ID  
-> hostname - Client by hostname  
-> Comma-separated list - Multiple clients  
-> Example: 'pi1,pi2' or 'all' or 'kitchen-pi'
+> Targets are either:
+> * `all` - All connected clients  
+> * `client_id` - Specific client by ID  
+> * `hostname` - Client by hostname  
+> * Comma-separated list - Multiple clients  
+> Example: `pi1,pi2` or `all` or `kitchen-pi`
 
 Knowing this, let's run `lf all`, since the client is our only connected client.
 
