@@ -19,4 +19,4 @@ Originally, BotWave’s primary purpose was to sync multiple Raspberry Pi client
 > Before continuing, note that this software may be illegal to operate in some regions, especially in open areas. Improper use of the `CU` or `SI` may also damage your hardware. For more details, please read the header of this [file](https://github.com/dpipstudio/bw_custom/blob/main/src/bw_custom.c).
 
 
-BotWave has many more features to explore. If you’re new, we recommend starting with the [setup guide](https://none.com). Other wiki pages are available in the sidebar.
+BotWave has many more features to explore. If you’re new, we recommend starting with the [Base/Setup Guide](https://github.com/dpipstudio/botwave/wiki/Setup). Other wiki pages are available in the sidebar.
