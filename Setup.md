@@ -309,3 +309,6 @@ And this in your server terminal:
 That’s it: your BotWave setup is now ready to use.  
 You can now check the [Main/Basic Usage](https://none.com) page to see some basic usage examples.  
 If you want to contribute, suggest ideas, or get help, feel free to join the community and open discussions or issues.
+
+> [!NOTE]
+> We haven't talked about local client in this basic setup, because it is very similar to the server, except it also comes with the client backend. That means that its meant to run on a supported Raspberry Pi, and can directly execute commands without having a master server.

@@ -5,4 +5,4 @@
 * **[Setting up](https://github.com/dpipstudio/botwave/wiki/Setup)** **(start here)**
 
 ## Main
-* *In development*
+* **[Basic usage](https://github.com/dpipstudio/botwave/wiki/Basic-usage)**
