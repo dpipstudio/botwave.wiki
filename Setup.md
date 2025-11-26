@@ -249,6 +249,8 @@ Server hostname/IP:
 </pre>
 </details>
   
+
+## Basic usage
 If both client and server are working as expected, let's try to connect them together. For this please be sure to have `bw-server` running on your server machine. Then note down the IP address or hostname of the same machine.
 
 <details>
