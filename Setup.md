@@ -260,7 +260,7 @@ If both client and server are working as expected, let's try to connect them tog
 
 <details>
 <summary><h3>First case: my server and clients are on the same network </h3></summary>
-<p>If your server and client are on the same network, go on your server machine, where there should be a `botwave >` prompt. If not, launch BotWave server with the <code>bw-server</code> command.
+<p>If your server and client are on the same network, go on your server machine, where there should be a <code>botwave ></code> prompt. If not, launch BotWave server with the <code>bw-server</code> command.
 <br>
 Then, run this command in the BotWave prompt:</p>
 <pre>
