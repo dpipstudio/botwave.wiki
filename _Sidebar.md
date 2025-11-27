@@ -6,3 +6,9 @@
 
 ## Main
 * **[Basic usage](https://github.com/dpipstudio/botwave/wiki/Basic-usage)**
+
+## Advanced
+* *Work in progress..*
+
+## For Developers
+* *Work in progress..*
