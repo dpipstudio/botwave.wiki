@@ -134,7 +134,8 @@ Now that the server is running, let’s install the client.
 
 First of all, please note that by plugging a wire (25-50cm) into the GPIO 4 of your raspberry pi, you will be able to extend the range of the signal and stabilize it.  
 
-<details>
+<a name="wireing"></a>
+<details id="wireing">
 <summary>Example images</summary>
 <p>Raspberry Pi GPIO Layout (same for every supported rpis):
 <img src="https://raw.githubusercontent.com/dpipstudio/botwave/main/assets/gpio.png" />
