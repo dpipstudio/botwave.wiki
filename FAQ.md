@@ -13,10 +13,17 @@ Here you'll find the most asked questions ! If this page didn't reply to your ne
 **Q: What Raspberry Pi models are supported ?**  
 **A:** BotWave works on most Raspberry Pi models (Pi 2, 3, 4, Zero, etc.), except on the Raspberry Pi 5 and pico. However, performance may vary. The Pi needs GPIO access for FM transmission, so it must run as root.  
   
+> [!CAUTION]
+> You might want to read this
+  
+**Q: How can I try to keep the signal in my house, and not overlapping on important signals outside my house ?**  
+**A:** To limit your broadcast range indoors, use a very short antenna (or just the GPIO pin without a wire) and place your Raspberry Pi away from windows and doors. Keeping the Pi in the center of your home reduces the risk of the signal leaking outside. Avoid long wires as an antenna (or putting your pi next to a metallic structure), as they increase range. This way, your broadcast will stay mostly inside your home while still being clear for nearby listening.
+  
+
 **Q: Do I need an antenna ?**  
 **A:** Not necessarily. If you have gpio headers soldered on your board, they can act as a very tiny and limited antenna that is enough for >= 1 meters around the pi. If you need more range and stability, you'll have to connect an antenna or wire to GPIO 4 (pin 7) on your Raspberry Pi. The length and type of antenna will affect your broadcast range and quality. You might want to check the example images on [Base/Setup#wireing](https://github.com/dpipstudio/botwave/wiki/Setup#wireing).  
   
-**Q: Should I use a band-pass filter**
+**Q: Should I use a band-pass filter ?**  
 **A:** As mentionned earlier, it is strongly recommended if you plan on reaching wide ranges. A band-pass filter helps minimize interference and keeps your signal within the intended frequency range, preventing harmonics from affecting other frequencies.  
   
 **Q: How do I install BotWave ?**  
