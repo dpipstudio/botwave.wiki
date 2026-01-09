@@ -6,6 +6,7 @@
 
 ## Main
 * **[Basic usage](https://github.com/dpipstudio/botwave/wiki/Basic-usage)**
+* **[Live broadcasting](https://github.com/dpipstudio/botwave/wiki/Live-broadcasting)**
 
 ## Advanced
 * *Work in progress..*
