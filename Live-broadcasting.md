@@ -6,7 +6,7 @@ This page explains how to live broadcast audio via your server or local client.
 
 ## Starting a Live Broadcast
 
-To go live, the process is straightforward. Simply type `live` in a BotWave prompt (see [`Main/Basic-usage`](https://github.com/dpipstudio/botwave/wiki/Basic-usage) if you need help). On the **server**, you'll also need to specify the targets. The command optionally takes the same arguments as the `start` command, except it takes no input file or `loop` argument.
+To go live, the process is straightforward. Simply type `live` in a BotWave prompt (see [`Main/Basic Usage`](https://github.com/dpipstudio/botwave/wiki/Basic-usage) if you need help). On the **server**, you'll also need to specify the targets. The command optionally takes the same arguments as the `start` command, except it takes no input file or `loop` argument.
 
 ### Command Syntax
 

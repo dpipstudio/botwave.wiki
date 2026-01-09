@@ -308,7 +308,7 @@ And this in your server terminal:
 
 ## And now ?
 That’s it: your BotWave setup is now ready to use.  
-You can now check the [Main/Basic Usage](https://none.com) page to see some basic usage examples.  
+You can now check the [`Main/Basic Usage`](https://github.com/dpipstudio/botwave/wiki/Basic-usage) page to see some basic usage examples.  
 If you want to contribute, suggest ideas, or get help, feel free to join the community and open discussions or issues.
 
 > [!NOTE]
