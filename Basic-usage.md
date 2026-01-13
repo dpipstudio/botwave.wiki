@@ -27,7 +27,7 @@ Now that you know that, here are the supported arguments of the `server`, `clien
 
 ### Server
 ```bash
-sudo bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-update-check] [--start-asap] [--daemon]```
+sudo bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-checks] [--start-asap] [--daemon]```
 ```
 
 | Argument              | Type     | Default   | Description                                         |
@@ -38,6 +38,7 @@ sudo bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws 
 | --pk                  | string   | None      | Optional passkey for client authentication         |
 | --ws                  | integer  | None      | Port for remote WebSocket shell                    |
 | --start-asap          | flag     | False     | Start broadcasts immediately (may cause client desync) |
+| --skip-checks         | flag     | False     | Skip update checks                                 |
 | --daemon              | flag     | False     | Run in non-interactive daemon mode                 |
 
 ### Client
