@@ -43,7 +43,7 @@ This section covers various methods for sending audio data to the BotWave ALSA c
 While you can broadcast files directly in BotWave, this method is useful for streaming files to clients without storing them on their filesystem.
 
 ```bash
-aplay -D hw:BotWave,1 yourfile.wav
+aplay -D hw:BotWave,0 yourfile.wav
 ```
 
 This plays the WAV file into the BotWave card for live transmission.
@@ -59,7 +59,7 @@ You'll need a microphone connected to your Linux system.
 
 2. Once found, pipe the audio to BotWave:
    ```bash
-   arecord -D hw:CARD_NAME_OR_ID,0 -f S16_LE -c 2 -r 48000 | aplay -D hw:BotWave,1
+   arecord -D hw:CARD_NAME_OR_ID,0 -f S16_LE -c 2 -r 48000 | aplay -D hw:BotWave,0
    ```
    Replace `CARD_NAME_OR_ID` with your microphone's card name or number.
 
@@ -84,7 +84,7 @@ This example shows how to stream audio from a **Windows PC** to a Raspberry Pi 3
 
 On the Raspberry Pi, run this command and keep it running:
 ```bash
-ffmpeg -f s16le -ac 2 -ar 48000 -i udp://0.0.0.0:5004 -f alsa hw:BotWave,1
+ffmpeg -f s16le -ac 2 -ar 48000 -i udp://0.0.0.0:5004 -f alsa hw:BotWave,0
 ```
 
 #### Streaming from Windows
