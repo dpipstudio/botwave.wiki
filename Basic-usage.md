@@ -43,7 +43,7 @@ sudo bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws 
 
 ### Client
 ```bash
-sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--skip-checks] [--pk PASSKEY] [--skip-update-check]
+sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--skip-checks] [--pk PASSKEY] [--talk]
 ```
 
 | Argument            | Type     | Default                  | Description                                        |
@@ -54,10 +54,12 @@ sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [-
 | --upload-dir        | path     | /opt/BotWave/uploads     | Directory to store received files                 |
 | --skip-checks       | flag     | False                    | Skip system requirements verification             |
 | --pk                | string   | None                     | Passkey for server authentication                 |
+| --talk              | flag     | False                    | Makes PiWave output logs visible.                 |
+
 
 ### Local client
 ```bash
-sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon] [--ws PORT] [--pk PASSKEY]
+sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon] [--ws PORT] [--pk PASSKEY] [--talk]
 ```
 
 | Argument        | Type     | Default                  | Description                                      |
@@ -68,6 +70,7 @@ sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon]
 | --daemon        | flag     | False                    | Run in non-interactive daemon mode              |
 | --ws            | integer  | None                     | Enable WebSocket remote control on specified port |
 | --pk            | string   | None                     | Passkey for WebSocket authentication            |
+| --talk              | flag     | False                    | Makes PiWave output logs visible.                 |
 
 
 ---
