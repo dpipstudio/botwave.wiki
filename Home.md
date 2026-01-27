@@ -1,25 +1,57 @@
-Welcome to the BotWave wiki!
-  
-BotWave (often referred to as `bw` or `BW`) is a distributed [FM broadcasting](https://en.wikipedia.org/wiki/FM_broadcasting) system designed for Raspberry Pi devices.
+## Welcome to BotWave 0/
 
-This documentation will often mention:
+Hello, radio enthusiast! 👋 You've just arrived at the home of **BotWave**, a distributed FM broadcasting system for Raspberry Pi.
 
-* a **Server Unit** (`SU`),
-* a **Client Unit** (`CU`), and
-* a **Standalone Instance** (`SI`).
+BotWave can run on a single Pi by itself, or sync multiple Pis from a central server to broadcast audio together. It's powerful, but don't worry, you don't need to understand everything at once. Take your time, explore, and have fun !
 
-Originally, BotWave’s primary purpose was to sync multiple Raspberry Pi clients with a centralized server to broadcast audio via FM. Nowadays, it can do much more, including:
+### How BotWave Works
 
-* Running a standalone instance (`SI`) to control a single Pi without a parent server.
-* Processing and streaming [SSTV](https://en.wikipedia.org/wiki/Slow-scan_television) signals.
-* Supporting [RDS](https://en.wikipedia.org/wiki/Radio_Data_System) while broadcasting.
-* Providing remote shells to connect to the `SU` or `SI` (e.g., [`BWSC`](https://github.com/douxxtech/bwsc)).
+BotWave comes in three flavors:
 
-> [!CAUTION]
-> Before continuing, note that this software may be illegal to operate in some regions, especially in open areas. Improper use of the `CU` or `SI` may also damage your hardware. For more details, please read the header of this [file](https://github.com/dpipstudio/bw_custom/blob/main/src/bw_custom.c).
+* **Server Unit (SU):** Coordinates multiple clients
+* **Client Unit (CU):** Receives instructions and broadcasts audio
+* **Standalone Instance (SI):** Runs independently on one Pi
 
-> [!NOTE]
-> Please note that only Raspberry Pis 0 to 4 (zero 2 included) are supported.  
-> Raspberry pi pico and 5 (all of them) are unsupported since they don't share the same hardware used to generate a FM signal.
+Here's a quick visual:
 
-BotWave has many more features to explore. If you’re new, we recommend starting with the [Base/Setup Guide](https://github.com/dpipstudio/botwave/wiki/Setup). Other wiki pages are available in the sidebar.
+```
+          ┌─────────────┐
+          │ Server Unit │
+          │     (SU)    │
+          └─────┬───────┘
+                │ syncs
+       ┌────────┴────────┐
+       │                 │
+ ┌───────────┐     ┌───────────┐
+ │ Client 1  │     │ Client 2  │
+ │   (CU)    │     │   (CU)    │
+ └───────────┘     └───────────┘
+
+
+                ...
+       ┌────────┴────────┐
+       │ Standalone (SI) │
+       └─────────────────┘
+```
+
+---
+
+### What You Can Do
+
+- Broadcast FM audio
+- Sync multiple devices
+- Process SSTV signals
+- Use RDS features
+- Connect remotely
+- And much more!
+
+---
+
+### Important Notes
+
+- FM transmission may be illegal in your area. Be responsible.
+- Only Raspberry Pi 0–4 are supported. Pi Pico and Pi 5 are incompatible.
+
+
+### Next Steps
+If you're new, we recommend **starting with the setup guide** ([`Main/Setup`](https://github.com/dpipstudio/botwave/wiki/Setup)). 
