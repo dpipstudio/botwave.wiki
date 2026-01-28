@@ -8,6 +8,7 @@
 * **[Basic usage](https://github.com/dpipstudio/botwave/wiki/Basic-usage)**
 * **[Live broadcasting](https://github.com/dpipstudio/botwave/wiki/Live-broadcasting)**
 * **[Queue sytem](https://github.com/dpipstudio/botwave/wiki/Queue-system)**
+* **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup)**
 
 ## Advanced
 * *Work in progress..*
