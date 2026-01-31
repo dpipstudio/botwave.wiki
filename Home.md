@@ -50,7 +50,7 @@ Here's a quick visual:
 ### Important Notes
 
 - FM transmission may be illegal in your area. Be responsible.
-- Only Raspberry Pi 0–4 are supported. Pi Pico and Pi 5 are incompatible.
+- Only Raspberry Pi 0->4 are supported. Pi Pico and Pi 5 are incompatible.
 
 
 ### Next Steps
