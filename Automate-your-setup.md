@@ -65,6 +65,44 @@ list
 < echo "[$(date)] Client connected" >> /var/log/botwave.log
 ```
 
+### Environment Variables
+
+When a handler executes, BotWave injects context as environment variables. These are available to any shell command or script called from within the handler.
+
+**Always available:**
+| Variable | Description |
+|---|---|
+| `BW_CLIENT_HOSTNAME` | Hostname of the machine running BotWave |
+| `BW_CLIENT_MACHINE` | Machine architecture |
+| `BW_CLIENT_SYSTEM` | OS name |
+| `BW_CLIENT_PROTO` | Protocol version |
+| `BW_UPLOAD_DIR` | Upload directory path |
+| `BW_HANDLERS_DIR` | Handlers directory path |
+| `BW_WS_PORT` | WebSocket port (`0` if unset) |
+| `BW_PASSKEY_SET` | `true` or `false` |
+
+**Event-specific variables:**
+| Event | Extra variables |
+|---|---|
+| `l_onstart` / `s_onstart` | `BW_BROADCAST_FILE`, `BW_BROADCAST_FREQ` |
+| `l_onstop` / `s_onstop` | `BW_BROADCAST_FILE` |
+| `s_onconnect` / `s_ondisconnect` | `BW_CLIENT_ID`, `BW_CLIENT_HOSTNAME`, `BW_CLIENT_MACHINE`, `BW_CLIENT_SYSTEM`, `BW_CLIENT_PROTO`, `BW_CLIENT_CONNECTED_AT` |
+
+### Variable Interpolation
+
+Commands inside handlers support `{VAR}` syntax, which is resolved against the current environment before execution. This lets you use environment variables directly in BotWave commands, not just in shell calls.
+
+```plaintext
+# Use the broadcast file name directly in a BotWave command
+> echo "Now playing: {BW_BROADCAST_FILE} on {BW_BROADCAST_FREQ} MHz"
+
+# Kick a client by name using the injected client hostname
+kick {BW_CLIENT_HOSTNAME} "Kicked by handler"
+```
+
+> [!NOTE]
+> `{VAR}` interpolation only applies to commands run from handlers. Commands sent via the WebSocket remote shell are **not** interpolated for security reasons.
+
 ### Creating and Managing Handlers
 
 BotWave includes `bw-nandl`, a built-in handler editor and validator. It's the recommended way to create and manage handlers.
@@ -152,6 +190,44 @@ list
 # Start playing a playlist when local client is ready
 queue +morning.wav,news.wav,music.wav
 queue !
+```
+
+#### Example 5: Auto-start a live broadcast when a client connects
+
+**File**: `s_onconnect.hdl`
+```plaintext
+# Start a live broadcast on the connecting client at 90 MHz
+live {BW_CLIENT_ID} 90.0 "LIVE" "BotWave Radio"
+< echo "Auto-started live for {BW_CLIENT_HOSTNAME} at $(date)"
+```
+
+#### Example 6: Client whitelist on connect
+
+**File**: `/opt/BotWave/scripts/whitelist.sh` (or any other location)
+```sh
+#!/bin/sh
+
+WHITELIST="pi pi1 radpi" # Each hostname is separated by a space
+HOSTNAME="$BW_CLIENT_HOSTNAME"
+FOUND=0
+
+for h in $WHITELIST
+do
+    if [ "$h" = "$HOSTNAME" ]; then
+        FOUND=1
+        break
+    fi
+done
+
+if [ "$FOUND" -ne 1 ]; then
+    echo "< echo \"${HOSTNAME} is not on the whitelist. Kicking...\""
+    echo "kick ${HOSTNAME} \"Not on whitelist\""
+fi
+```
+
+**File**: `s_onconnect.hdl`
+```plaintext
+| sh /opt/BotWave/scripts/whitelist.sh # or any other path
 ```
 
 ### Troubleshooting Handlers
