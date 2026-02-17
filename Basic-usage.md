@@ -1,183 +1,97 @@
-In this page are documented the basics of BotWave, along with some additional tips.  
+In this page are documented the basics of BotWave, along with some additional tips.
 
 > [!NOTE]
-> In this page, we consider that you already installed and connected the server and clients together.  
-> If not, please read and follow [Base/Setup](https://github.com/dpipstudio/botwave/wiki/Setup)
+> This page assumes you've already installed BotWave and have your setup running. If not, please follow [Base/Setup](https://github.com/dpipstudio/botwave/wiki/Setup) first.
 
-BotWave supports a variety of different uses cases and functionalities. Here we will only cover the essentials to get it working. Additional features can be found in the `Advanced` part of the sidebar.
-  
-## Command line arguments
-Before even the startup of `SU`, `CU` or `SI`, we have to configure them correctly.  
-This is done by adding command `arguments` or `flags`: 
+BotWave is controlled through a command-line interface (CLI). Once BotWave is running, you'll see a `botwave >` prompt where you type commands. Each command follows a simple structure:
 
-* Arguments are most of the time required, but can be optional. They usually represent a variable that has to be changed.
-* Flags are optional features, that either have a default value that can be changed, or enable / disable features when used. They usually are formed like this: `--flag_name optional_flag_value`.
-
-> In short, arguments are usually required values and flags are optional settings that modify behavior.
-
-Here is a basic command structure:
-```bash
-program argument1 argument2 --flag1 55 --flag2 --flag3 "hi :3"
 ```
-  
-Now that you know that, here are the supported arguments of the `server`, `client` and `local` units:
+command <required_argument> [optional_argument]
+```
 
-> [!TIP]
-> Most of the time, brackets (`[]`) represent optional values, and crocodiles (`<>`) required values!
+- `<angle brackets>` mean the argument is **required**
+- `[square brackets]` mean the argument is **optional**
+
+That's all you need to know for now. Let's get broadcasting.
+
+> [!NOTE]
+> If you're using the **local client** (`bw-local`), commands work almost identically, except you don't need to specify targets. there's only one device. So `stop all` becomes just `stop`, `dl all` becomes just `dl`, and so on.
+
+
+## Command line options
+
+Before starting BotWave, you can configure it with flags. Here are the supported options for each component:
 
 ### Server
 ```bash
-sudo bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-checks] [--start-asap] [--daemon]```
+bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-checks] [--start-asap] [--daemon]
 ```
 
-| Argument              | Type     | Default   | Description                                         |
-|-----------------------|----------|-----------|-----------------------------------------------------|
-| --host                | string   | 0.0.0.0   | Host address to bind the WebSocket server          |
-| --port                | integer  | 9938      | Port for WebSocket command/control channel         |
-| --fport               | integer  | 9921      | Port for HTTPS file transfer server                |
-| --pk                  | string   | None      | Optional passkey for client authentication         |
-| --ws                  | integer  | None      | Port for remote WebSocket shell                    |
-| --start-asap          | flag     | False     | Start broadcasts immediately (may cause client desync) |
-| --skip-checks         | flag     | False     | Skip update checks                                 |
-| --daemon              | flag     | False     | Run in non-interactive daemon mode                 |
+| Argument       | Default   | Description                                         |
+|-|--|--|
+| `--host`       | 0.0.0.0   | Host address to bind the server to                 |
+| `--port`       | 9938      | Port for the command/control channel               |
+| `--fport`      | 9921      | Port for the file transfer server                  |
+| `--pk`         | None      | Passkey for client authentication                  |
+| `--ws`         | None      | Port for remote WebSocket shell                    |
+| `--start-asap` | False     | Start broadcasts immediately (may cause desync)    |
+| `--skip-checks`| False     | Skip update checks                                 |
+| `--daemon`     | False     | Run in non-interactive daemon mode                 |
 
 ### Client
 ```bash
-sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--skip-checks] [--pk PASSKEY] [--talk]
+sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--pk PASSKEY] [--skip-checks] [--talk]
 ```
 
-| Argument            | Type     | Default                  | Description                                        |
-|--------------------|----------|--------------------------|----------------------------------------------------|
-| server_host         | string   | (prompted)               | Hostname or IP address of BotWave server          |
-| --port              | integer  | 9938                     | Port for WebSocket connection to server           |
-| --fport             | integer  | 9921                     | Port for HTTPS file transfer connection           |
-| --upload-dir        | path     | /opt/BotWave/uploads     | Directory to store received files                 |
-| --skip-checks       | flag     | False                    | Skip system requirements verification             |
-| --pk                | string   | None                     | Passkey for server authentication                 |
-| --talk              | flag     | False                    | Makes PiWave output logs visible.                 |
-
+| Argument        | Default                  | Description                                        |
+|-|--|-|
+| `server_host`   | (prompted)               | Hostname or IP of the BotWave server              |
+| `--port`        | 9938                     | Port for the server connection                    |
+| `--fport`       | 9921                     | Port for file transfers                           |
+| `--upload-dir`  | /opt/BotWave/uploads     | Directory to store received files                 |
+| `--pk`          | None                     | Passkey for server authentication                 |
+| `--skip-checks` | False                    | Skip system requirements checks                   |
+| `--talk`        | False                    | Show *some* debug logs                            |
 
 ### Local client
 ```bash
 sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon] [--ws PORT] [--pk PASSKEY] [--talk]
 ```
 
-| Argument        | Type     | Default                  | Description                                      |
-|----------------|----------|--------------------------|--------------------------------------------------|
-| --upload-dir    | path     | /opt/BotWave/uploads     | Directory containing broadcastable WAV files    |
-| --handlers-dir  | path     | /opt/BotWave/handlers    | Directory containing handler files              |
-| --skip-checks   | flag     | False                    | Skip system requirements verification           |
-| --daemon        | flag     | False                    | Run in non-interactive daemon mode              |
-| --ws            | integer  | None                     | Enable WebSocket remote control on specified port |
-| --pk            | string   | None                     | Passkey for WebSocket authentication            |
-| --talk              | flag     | False                    | Makes PiWave output logs visible.                 |
+| Argument         | Default                  | Description                                      |
+|--|--|--|
+| `--upload-dir`   | /opt/BotWave/uploads     | Directory containing broadcastable files        |
+| `--handlers-dir` | /opt/BotWave/handlers    | Directory containing handler files              |
+| `--skip-checks`  | False                    | Skip system requirements checks                 |
+| `--daemon`       | False                    | Run in non-interactive daemon mode              |
+| `--ws`           | None                     | Enable WebSocket remote control on this port    |
+| `--pk`           | None                     | Passkey for WebSocket authentication            |
+| `--talk`         | False                    | Show *some* debug logs                          |
 
 
----
-## Usage
-Now that we know how to launch our apps with the desired settings, let's connect them together. If your apps are exposed to the internet, we recommend you to use a passkey for authentication. Here are both commands we will be using in this tutorial:
-* **Server**: `bw-server --pk YouSh0uldStarBW --start-asap`
-* **Client**: `sudo bw-client botwave.dpip.lol --pk YouSh0uldStarBW --skip-checks`
+## Basic Commands
 
-Once both commands have run, our client should be successfully connected to our server and we will be able to move to the next step.
+For this tutorial we'll use the following setup:
+- **Server**: `bw-server --pk YouSh0uldStarBW --start-asap`
+- **Client**: `sudo bw-client botwave.dpip.lol --pk YouSh0uldStarBW --skip-checks`
 
-> [!NOTE]
-> Please note that commands in `bw-local` are really similar. The only difference is that `<targets>` doesn't exists. Some commands behaviour may also change.
+Once both are running and connected, you're ready to go. Type `help` at any time to see the full list of available commands.
 
-### Basic commands
-You should be able to write commands in the `botwave >` input prompt. Let's start by writing `help` to see the list of available commands.
 
-<details>
-<summary><code>Expected result</code></summary>
-<pre>
+### 1. list: See connected clients
 
-botwave ›  help
-BotWave Server - Help
+The `list` command shows all clients currently connected to your server, along with some basic info about each one. It's a good habit to run this first to confirm everything is connected properly.
 
- Available Commands ────────────────────
-
-list
-  List all connected clients
-
-start &lt;targets&gt; &lt;file&gt; [loop] [freq] [ps] [rt] [pi]
-  Start broadcasting on client(s)
-  Example: start all broadcast.wav 100.5 MyRadio
-
-stop &lt;targets&gt;
-  Stop broadcasting on client(s)
-  Example: stop all
-
-sstv &lt;image_path&gt; [mode] [output_wav] [frequency] [loop] [ps] [rt] [pi]
-  Convert an image into a SSTV WAV file, and then broadcast it
-  Example: sstv /path/to/mycat.png Robot36 cat.wav 90 false PsPs Cutie FFFF
-
-upload &lt;targets&gt; &lt;file|folder&gt;
-  Upload a WAV file or a folder&#39;s files to client(s)
-  Example: upload all broadcast.wav
-  Example: upload pi1,pi2 /home/bw/lib
-
-sync &lt;targets|folder/&gt; &lt;source_target|folder/&gt;
-  Synchronize files across clients or to/from local folders
-  Examples:
-    sync all pi1              - Sync from pi1 to all other clients
-    sync pi2,pi3 /music/      - Sync local folder to clients
-    sync /backup/ pi1         - Sync from pi1 to local folder
-
-dl &lt;targets&gt; &lt;url&gt;
-  Request client(s) to download a file from a URL
-  Example: dl all http://example.com/file.wav
-
-lf &lt;targets&gt;
-  List broadcastable files on client(s)
-  Example: lf all
-
-rm &lt;targets&gt; &lt;filename|all&gt;
-  Remove a file from client(s)
-  Example: rm all broadcast.wav
-
-kick &lt;targets&gt; [reason]
-  Kick client(s) from the server
-  Example: kick pi1 Maintenance
-
-restart &lt;targets&gt;
-  Request client(s) to restart
-  Example: restart all
-
-handlers [filename]
-  List all handlers or commands in a specific handler file
-  Example: handlers
-
-&lt; &lt;command&gt;
-  Run a shell command on the main OS
-  Example: &lt; df -h
-
-exit
-  Exit the application
-
-help
-  Display this help message
-
- Targets ─────────
-
-&#39;all&#39; - All connected clients
-client_id - Specific client by ID
-hostname - Client by hostname
-Comma-separated list - Multiple clients
-Example: &#39;pi1,pi2&#39; or &#39;all&#39; or &#39;kitchen-pi&#39; 
-</pre>
-</details>
-
-As you can see, a lot of commands are supported. In this page, we will go through most basic commands to broadcast music on FM.
-
-### 1. list
-The list command is one of the most important: it shows you connected clients and basic stats about them. It's very practical since it allows you to know which clients are connected to your server.  
-This command doesn't take any arguments, so no need to explain them :P Simply write `list`
+```
+botwave> list
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  list
- Connected Clients ───────────────────
+botwave › list
+ Connected Clients ──────────────────
 
 ID: botwave-client_192.168.1.96
   Hostname: botwave-client
@@ -187,80 +101,110 @@ ID: botwave-client_192.168.1.96
   Connected: 2025-11-26 23:04:30
   Last seen: 2025-11-26 23:04:30
 </pre>
+<hr>
 </details>
-  
-Now that we know that we have the `botwave-client` connected, let's check what files are on it:
-
-### 2. lf
-The list files command is built like this: `lf <targets>`.
 
 > [!TIP]
-> Targets are either:
-> * `all` - All connected clients  
-> * `client_id` - Specific client by ID  
-> * `hostname` - Client by hostname  
-> * Comma-separated list - Multiple clients  
-> Example: `pi1,pi2` or `all` or `kitchen-pi`
+> When running commands that target clients, you can use:
+> - `all`: every connected client
+> - `raspberry`: a client by hostname
+> - `raspberry_192.168.1.11`: a client by full ID
+> - `raspberry,raspberry2`: multiple clients at once
 
-Knowing this, let's run `lf all`, since the client is our only connected client.
+
+
+### 2. lf: List files on a client
+
+Before broadcasting, you need audio files on your client. The `lf` command shows what's already there.
+
+```
+botwave> lf all
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  lf all
+botwave › lf all
 [INFO] Listing files from 1 client(s)
 [OK]   botwave-client (botwave-client_192.168.1.96): 0 file(s)
     No files found
 </pre>
+<hr>
 </details>
-  
-As we can see, no files are found, and thats normal on a fresh install ! So let's directly upload a file to our client:
 
-### 3. dl
-The dl command is made like this: `dl <targets> <url>`. The url must be a direct link to a `.wav` file. The client will fetch the file from the external resource and download it in its upload directory.
+Fresh install, no files yet. That's expected, so lset's fix that.
 
-For this tutorial, we're going to run `dl all https://cdn.douxx.tech/files/ss.wav`.
+
+
+### 3. dl: Download a file onto the client
+
+The `dl` command tells your client to download a file directly from a URL. This is the quickest way to get audio onto your Pi without manually transferring files.
+
+BotWave supports most common audio formats (MP3, WAV, FLAC, AAC, OGG, and more). Files are converted automatically if needed.
+
+```
+botwave> dl all https://cdn.douxx.tech/files/ss.wav
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  dl all https://cdn.douxx.tech/files/ss.wav
+botwave › dl all https://cdn.douxx.tech/files/ss.wav
 [BCAST] Requesting download from 1 client(s)...
 [FILE]   botwave-client (botwave-client_192.168.1.96): Download request sent
 
 [OK] botwave-client (botwave-client_192.168.1.96): Downloaded ss.wav
 </pre>
+<hr>
 </details>
 
-Now, if we run the `lf all` command again, we should see `ss.wav (41.6 MB)` listed in our clients files.  
-Now that the client has files, let’s start broadcasting.
+Run `lf all` again and you should now see `ss.wav` listed.
 
-## 4. start
-Now that your client has files uploaded, let’s start broadcasting! The start command tells the client to transmit a file over FM.
+> [!TIP]
+> If you want to upload a file that's already on your server machine instead, use the `upload` command:
+> ```
+> botwave> upload all /home/server/Downloads/mysong.mp3
+> ```
+> Need to transfer a file from your personal computer to the Pi first? Use `scp` from your computer's terminal:
+> ```bash
+> scp mysong.mp3 pi@<pi-ip-address>:/home/pi/
+> ```
 
-Think of it as: **"Which clients should broadcast what, and how?"**  
-  
-The command looks like this:
-```bash
-start <targets> <file> [frequency] [loop] [PS] [RT] [PI]
+
+
+### 4. start: Begin broadcasting
+
+The `start` command tells your client to transmit a file over FM. Think of it as: *"which clients should broadcast what, and how?"*
+
+```
+botwave> start <targets> <file> [frequency] [loop] [PS] [RT] [PI]
 ```
 
-Here’s a simple breakdown:
-* `<targets>`: Which clients should broadcast (e.g., all, pi1, pi1,pi2)
-* `<file>`: The file to broadcast (must already be uploaded on the client)
-* `[frequency]`: FM frequency in MHz (default: 90.0, range: 76.0-108.0)
-* `[loop]`: Whether the file should repeat continuously (true or false, default: false)
-* `[PS]`: Radio name (8 characters max)
-* `[RT]`: Radio description (64 characters max)
-* `[PI]`: Program Identifier for FM receivers (optional)
-> Don’t worry about PS, RT, and PI for now, we'll just use the basic ones to get broadcasting working.
+| Argument    | Description |
+|-|-|
+| `targets`   | Which clients to broadcast on (`all`, `pi1`, `pi1,pi2`) |
+| `file`      | The file to broadcast (must already be on the client) |
+| `frequency` | FM frequency in MHz, default `90.0`, range `76.0–108.0` |
+| `loop`      | Repeat continuously (`true` or `false`, default `false`) |
+| `PS`        | Station name shown on RDS-capable radios (max 8 characters) |
+| `RT`        | Station description shown on RDS-capable radios (max 64 characters) |
+| `PI`        | Program Identifier code (optional, for advanced RDS setups) |
 
-Let’s send a broadcast command to all connected clients (a single one in our case). We’ll broadcast ss.wav at 88.5 MHz and loop it continuously: `start all ss.wav 88.5 true`
+> Don't worry about PS, RT, and PI for now. they're optional extras that make your broadcast show up nicely on radios that support RDS. You don't need them to get started.
+
+Let's broadcast `ss.wav` on 88.5 MHz and loop it:
+
+```
+botwave> start all ss.wav 88.5 true
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  start all ss.wav 88.5 true
+botwave › start all ss.wav 88.5 true
 [BCAST] Starting broadcast ASAP
 [BCAST] Starting broadcast on 1 client(s)...
 [OK]   botwave-client (botwave-client_192.168.1.96): START command sent
@@ -268,49 +212,52 @@ botwave ›  start all ss.wav 88.5 true
 
 [OK] botwave-client (botwave-client_192.168.1.96): Broadcasting started
 </pre>
+<hr>
 </details>
 
-Great! If everything worked correctly, you should be able to catch the radio signal emitted from the rpi with a radio tuned at 88.5 Mhz !
-
-> Note that the server said `Starting broadcast ASAP` because we passed the `--start-asap` flag. If we didn't, it would plan the broadcast for the current time + 20 seconds per client, if there is more than one client.
-
-Once you’re comfortable with the basics, you can experiment with:
-* Changing the frequency to another FM channel
-* Using the PS field to set a radio name: `start all ss.wav 95 true MyRadio`
-* Adding RT for extra info: `start all ss.wav 95 true MyRadio "Hello listeners!"`
-> You don’t need these options to get started, just know they exist for later.
+If everything worked, tune a radio to 88.5 MHz. You should hear your broadcast!
 
 > [!TIP]
-> Most important things to remember:
-> * The file must exist in the client’s upload folder.
-> * Use `loop` if you want the file to repeat.
-> * Optional fields (`PS`, `RT`, `PI`) enhance the broadcast, but are not required.
+> Once you're comfortable, you can experiment with:
+> - Changing the frequency: `start all ss.wav 95`
+> - Adding a station name: `start all ss.wav 95 false MyRadio`
+> - Adding a description: `start all ss.wav 95 false MyRadio "Hello listeners!"`
 
-Once you’re happy with the broadcast, we'll see how to stop it in the next section.
 
-## 5. stop
-The stop command is also really simple, it is built like this: `stop <targets>`, so, for this example, let's use `stop all`.
+### 5. stop: Stop broadcasting
+
+```
+botwave> stop all
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  stop all
+botwave › stop all
 [OK]   botwave-client (botwave-client_192.168.1.96): STOP command sent
 [BCAST] Broadcast stop commands sent: 1/1
 
 [OK] botwave-client (botwave-client_192.168.1.96): Broadcast stopped
 </pre>
+<hr>
 </details>
 
-And finally, let's exit from the server by doing a clean exit.
 
-## 6. exit
-This command doesn't take any arguments. It kicks every client and shuts down properly the server.
+
+### 6. exit: Shut down cleanly
+
+The `exit` command kicks all connected clients and shuts the server down properly. Always prefer this over just closing the terminal, since it ensures everything disconnects cleanly.
+
+```
+botwave> exit
+```
 
 <details>
 <summary><code>Expected result</code></summary>
+<hr>
 <pre>
-botwave ›  exit
+botwave › exit
 [SERVER] Shutting down server...
 [CLIENT] Kicking 1 client(s)...
 [OK]   botwave-client (botwave-client_192.168.1.96): Kicked - Server is shutting down
@@ -318,11 +265,13 @@ botwave ›  exit
 [SERVER] Main socket stopped
 [SERVER] File transfer (HTTP) server stopped
 [OK] Server shutdown complete
-[dpip@botwave-server] ~ ›
 </pre>
+<hr>
 </details>
 
----
-You now know the basics of using BotWave: connecting clients and server, transferring files, and broadcasting over FM.  
-Feel free to explore other commands on your own, or you can follow our guide in [Advanced/Commands](https://none.com).
-Remember to experiment safely and refer back to this guide whenever you need a quick refresher.
+
+
+You now know the basics of BotWave. From here, explore the rest of the wiki at your own pace:
+- **[Main/Queue System](https://github.com/dpipstudio/botwave/wiki/Queue-system)**: play multiple files in sequence automatically
+- **[Main/Live Broadcasting](https://github.com/dpipstudio/botwave/wiki/Live-broadcasting)**: stream live audio in real time
+- **[Main/Automate Your Setup](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup)**: start on boot and automate actions

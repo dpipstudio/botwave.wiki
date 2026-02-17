@@ -1,5 +1,3 @@
-# Queue System
-
 The Queue system allows you to manage and play multiple broadcast files in sequence, creating playlists for automatic playback. This is particularly useful for continuous broadcasting without manual intervention.
 
 > [!NOTE]
