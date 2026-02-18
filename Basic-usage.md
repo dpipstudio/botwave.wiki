@@ -28,7 +28,7 @@ bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT]
 ```
 
 | Argument       | Default   | Description                                         |
-|-|--|--|
+|--|--|--|
 | `--host`       | 0.0.0.0   | Host address to bind the server to                 |
 | `--port`       | 9938      | Port for the command/control channel               |
 | `--fport`      | 9921      | Port for the file transfer server                  |
@@ -44,7 +44,7 @@ sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [-
 ```
 
 | Argument        | Default                  | Description                                        |
-|-|--|-|
+|--|--|-|
 | `server_host`   | (prompted)               | Hostname or IP of the BotWave server              |
 | `--port`        | 9938                     | Port for the server connection                    |
 | `--fport`       | 9921                     | Port for file transfers                           |
@@ -183,7 +183,7 @@ botwave> start <targets> <file> [frequency] [loop] [PS] [RT] [PI]
 ```
 
 | Argument    | Description |
-|-|-|
+|--|--|
 | `targets`   | Which clients to broadcast on (`all`, `pi1`, `pi1,pi2`) |
 | `file`      | The file to broadcast (must already be on the client) |
 | `frequency` | FM frequency in MHz, default `90.0`, range `76.0–108.0` |

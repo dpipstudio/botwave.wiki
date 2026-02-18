@@ -67,7 +67,7 @@ BotWave injects context as environment variables when a handler runs. These are 
 **Always available:**
 
 | Variable | Description |
-|||
+|--|--|
 | `BW_SYSTEM_HOSTNAME` | Hostname of the machine running BotWave |
 | `BW_SYSTEM_MACHINE` | Machine architecture |
 | `BW_SYSTEM_SYSTEM` | OS name |
@@ -80,7 +80,7 @@ BotWave injects context as environment variables when a handler runs. These are 
 **Event-specific:**
 
 | Event | Extra variables |
-|||
+|--|--|
 | `l_onstart` / `s_onstart` | `BW_BROADCAST_FILE`, `BW_BROADCAST_FREQ` |
 | `l_onstop` / `s_onstop` | `BW_BROADCAST_FILE` |
 | `s_onconnect` / `s_ondisconnect` | `BW_CLIENT_ID`, `BW_CLIENT_HOSTNAME`, `BW_CLIENT_MACHINE`, `BW_CLIENT_SYSTEM`, `BW_CLIENT_PROTO`, `BW_CLIENT_CONNECTED_AT` |
