@@ -77,6 +77,13 @@ BotWave injects context as environment variables when a handler runs. These are 
 | `BW_WS_PORT` | WebSocket port (`0` if unset) |
 | `BW_PASSKEY_SET` | `true` or `false` |
 
+**Always available (Server Only)**
+
+| Variable | Description |
+|---|---|
+| `BW_SERVER_CONNECTED_CLIENTS` | Comma-separated list of hostnames of all connected clients |
+
+
 **Event-specific:**
 
 | Event | Extra variables |
