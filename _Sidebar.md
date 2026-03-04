@@ -7,11 +7,11 @@
 ## Main
 * **[Basic usage](https://github.com/dpipstudio/botwave/wiki/Basic-usage)**
 * **[Live broadcasting](https://github.com/dpipstudio/botwave/wiki/Live-broadcasting)**
-* **[Queue sytem](https://github.com/dpipstudio/botwave/wiki/Queue-system)**
+* **[Queue system](https://github.com/dpipstudio/botwave/wiki/Queue-system)**
 * **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup)**
 
 ## Advanced
-* **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Using-environment-variables)**
+* **[Using environment variables](https://github.com/dpipstudio/botwave/wiki/Using-environment-variables)**
 
 ## For Developers
 * *Work in progress..*
