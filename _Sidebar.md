@@ -11,7 +11,7 @@
 * **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup)**
 
 ## Advanced
-* *Work in progress..*
+* **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Using-environment-variables)**
 
 ## For Developers
 * *Work in progress..*
