@@ -153,8 +153,8 @@ Here is a full list of every supported variable. The reference table below is sp
 | `DAEMON` | bool | `false` | yes | Run the process in daemon mode. |
 | `SKIP_CHECKS` | bool | `false` | no | Skip the different startup checks. |
 | `EXTRA_ALLOWED_DIRS` | str | The process PWD | no | `:`-separated extra directories allowed for file reads. |
-| `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. [Learn more](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup) |
-| `WS_CMD_PORT` | int | *(none)* | yes | Port for the WebSocket command handler. Disabled if not set. |
+| `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. |
+| `REMOTE_CMD_PORT` | int | *(none)* | yes | Port for the remote command handler. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
 | `HISTORY_PATH` | str | `/opt/BotWave/.history` | no | Path to the CLI command history file. |
 | `PROMPT_TEXT` | str | `botwave › ` | no | Text displayed as the CLI prompt. |
 | `DEFAULT_FREQ` | int | `90` | no | Default FM broadcast frequency in MHz. |
@@ -175,14 +175,14 @@ Here is a full list of every supported variable. The reference table below is sp
 | `UPLOAD_DIR` | str | `/opt/BotWave/uploads/` | no | Local directory for files to upload to the server. |
 | `DOWNLOAD_UA` | str | `BotWaveDownloads/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string used for file download requests. |
 | **LOCAL** | | | | |
-| `HOST` | str | `0.0.0.0` | yes | Bound host address (used when running locally with WS command handler). |
-| `WS_CMD_PORT` | int | *(none)* | yes | Port for the WebSocket command handler. Disabled if not set. |
-| `PASSKEY` | str | *(none)* | yes | Passkey for the local WS command handler. |
+| `HOST` | str | `0.0.0.0` | yes | Bound host address (used when running locally with remote command handler). |
+| `REMOTE_CMD_PORT` | int | *(none)* | yes | Port for the remote command handler. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
+| `PASSKEY` | str | *(none)* | yes | Passkey for the local remote command handler. |
 | `DAEMON` | bool | `false` | yes | Run the process in daemon mode. |
 | `SKIP_CHECKS` | bool | `false` | no | Skip Raspberry Pi detection and other checks on startup. |
 | `TALK` | bool | `false` | no | Enable verbose/debug output. |
 | `UPLOAD_DIR` | str | `/opt/BotWave/uploads/` | no | Directory for local file operations. |
-| `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. [Learn more](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup) |
+| `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. |
 | `HISTORY_PATH` | str | `/opt/BotWave/.history` | no | Path to the CLI command history file. |
 | `PROMPT_TEXT` | str | `botwave › ` | no | Text displayed as the CLI prompt. |
 | `DEFAULT_FREQ` | int | `90` | no | Default FM broadcast frequency in MHz. |
@@ -201,12 +201,13 @@ Here is a full list of every supported variable. The reference table below is sp
 | `HTTP_CHUNK_SIZE` | int | `65536` | no | Chunk size in bytes for file transfers. |
 | `ALSA_RATE` | int | `48000` | no | Sample rate used when streaming live ALSA audio over HTTP. |
 | `ALSA_CHANNELS` | int | `2` | no | Channel count used when streaming live ALSA audio over HTTP. |
-| **WEBSOCKET COMMAND HANDLER** | | | | |
-| `WS_CMD_PORT` | int | *(none)* | yes | Port the WS command handler listens on. Disabled if not set. |
-| `HOST` | str | `0.0.0.0` | no | Address the WS command handler binds to. |
-| `PASSKEY` | str | *(none)* | no | Passkey required to authenticate with the WS command handler. |
-| `WS_BLOCKED_CMD` | str | `get,set,<,\|,exit` | no | Comma-separated list of commands blocked over WebSocket. |
-| `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access over WebSocket. Use only in isolated/trusted environments. |
+| **REMOTE COMMAND HANDLER** | | | | |
+| `REMOTE_CMD_PORT` | int | *(none)* | yes | Port the remote command handler listens on. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
+| `HOST` | str | `0.0.0.0` | no | Address the remote command handler binds to. |
+| `PASSKEY` | str | *(none)* | no | Passkey required to authenticate with the remote command handler. |
+| `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|,exit` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
+| `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. *(formerly `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING`)* |
+| `REMOTE_CMD_WELCOME` | str | *(none)* | no | Message displayed to clients upon connecting to the remote command handler. |
 | **TLS / CERTIFICATES** | | | | |
 | `TLS_KEY_SIZE` | int | `2048` | no | RSA key size for the auto-generated self-signed certificate. |
 | `CERT_COMMON` | str | `BotWave-Server` | no | Certificate Common Name (CN). |
