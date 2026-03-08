@@ -1,5 +1,3 @@
-# Using environment variables
-
 Environment variables let you configure BotWave flexibly without modifying source files. They can be set in a `.env` file, as real shell environment variables, or changed at runtime via the CLI.
 
 > **Priority order:** CLI arguments > `.env` file (or shell environment) > built-in defaults.  
