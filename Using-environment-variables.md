@@ -152,7 +152,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `WAIT_START` | bool | `true` | no | Tries to synchronize broadcasts. Set to `false` via `--start-asap`. |
 | `DAEMON` | bool | `false` | yes | Run the process in daemon mode. |
 | `SKIP_CHECKS` | bool | `false` | no | Skip the different startup checks. |
-| `EXTRA_ALLOWED_DIRS` | str | *(none)* | no | Comma-separated extra directories allowed for file reads. |
+| `EXTRA_ALLOWED_DIRS` | str | *(none)* | no | `:`-separated extra directories allowed for file reads. |
 | `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. [Learn more](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup) |
 | `WS_CMD_PORT` | int | *(none)* | yes | Port for the WebSocket command handler. Disabled if not set. |
 | `HISTORY_PATH` | str | `/opt/BotWave/.history` | no | Path to the CLI command history file. |
