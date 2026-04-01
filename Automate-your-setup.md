@@ -228,7 +228,7 @@ sudo bw-autorun client 192.168.1.10 --pk MySecurePass
 
 #### Local client with remote shell
 ```bash
-sudo bw-autorun local --ws 8080 --pk LocalPass
+sudo bw-autorun local --rc 8080 --pk LocalPass
 ```
 
 ### Managing autorun services
