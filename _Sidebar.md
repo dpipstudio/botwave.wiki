@@ -12,6 +12,7 @@
 
 ## Advanced
 * **[Using environment variables](https://github.com/dpipstudio/botwave/wiki/Using-environment-variables)**
+* **[Creating custom commands](https://github.com/dpipstudio/botwave/wiki/Creating-custom-commands)**
 
 ## For Developers
 * *Work in progress..*
