@@ -39,7 +39,7 @@ In this example:
 - The shebang on line 1 registers this as a server-side command named `hello`.
 - The `#` block right after it is the **help text**. BotWave reads the first consecutive `#` block and uses it in the `help` command output. This block is optional but strongly recommended.
 - `<` runs its arguments in a shell and prints the output.
-- `{BW_ARGV1}` is replaced at runtime with the first argument passed to the command. `BW_ARGV{n}` variables are 1-indexed: `BW_ARGV1` is the first *user-supplied* argument, not the command name itself.
+- `{BW_ARGV1}` is replaced at runtime with the first argument passed to the command. `BW_ARGV{n}` variables are 0-indexed, but `BW_ARGV1` is the first *user-supplied* argument, not the command name itself (`BW_ARGV0`).
 
 After saving, the command is immediately available:
 
