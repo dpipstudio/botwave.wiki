@@ -36,6 +36,8 @@ The filename determines **when** the handler runs, and the extension determines 
 | `l_onready` | The local client has fully started |
 | `l_onstart` | A broadcast starts |
 | `l_onstop` | A broadcast stops |
+| `l_onwsjoin` | Someone connects via WebSocket remote shell |
+| `l_onwsleave` | Someone disconnects from WebSocket remote shell |
 
 **Extensions:**
 - `.hdl`: standard handler, logs each command as it runs
@@ -76,6 +78,7 @@ BotWave injects context as environment variables when a handler runs. These are 
 | `BW_HANDLERS_DIR` | Handlers directory path |
 | `BW_WS_PORT` | WebSocket port (`0` if unset) |
 | `BW_PASSKEY_SET` | `true` or `false` |
+| `BW_ARGV0`, `BW_ARGV1`, ... | Arguments from the last executed BotWave command (0-indexed) |
 
 **Always available (Server Only)**
 
