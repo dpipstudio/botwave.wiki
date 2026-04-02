@@ -162,6 +162,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `DEFAULT_MORSE_WPM` | int | `20` | no | Default Morse code speed in words per minute. |
 | `MORSE_FREQUENCY` | int | `700` | no | Tone frequency for Morse audio output in Hz. |
 | `MORSE_SAMPLE_RATE` | int | `48000` | no | Sample rate for Morse WAV output in Hz. |
+| `CMD_INTERPRETER` | str | *(none)* | no | The command interpreter to use for shell and pipe commands (`<`, `\|`) |
 | **CLIENT** | | | | |
 | `SERVER_HOST` | str | *(prompted)* | yes | Remote server hostname or IP. User is prompted at startup if not set. |
 | `SERVER_PORT` | int | `9938` | yes | Remote server port. |
@@ -190,6 +191,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `DEFAULT_MORSE_WPM` | int | `20` | no | Default Morse code speed in words per minute. |
 | `MORSE_FREQUENCY` | int | `700` | no | Tone frequency for Morse audio output in Hz. |
 | `MORSE_SAMPLE_RATE` | int | `48000` | no | Sample rate for Morse WAV output in Hz. |
+| `CMD_INTERPRETER` | str | *(none)* | no | The command interpreter to use for shell and pipe commands (`<`, `\|`) |
 | **HTTP FILE SERVER** | | | | |
 | `HOST` | str | `0.0.0.0` | yes | Address the HTTP file server binds to. |
 | `FPORT` | int | `9921` | yes | HTTP file server port. |
