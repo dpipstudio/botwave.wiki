@@ -9,10 +9,10 @@ Like regular handlers, custom command files live in the handlers directory (`/op
 The **first line** of every custom command file must be a shebang in this format:
 
 ```
-#!/<server|local>/<command_name>
+#!/<server|local|*>/<command_name>
 ```
 
-- `server` makes the command available in `bw-server`, `local` in `bw-local`. Both at once isn't supported.
+- `server` makes the command available in `bw-server`, `local` in `bw-local`. Use * to make it available in both.
 - `<command_name>` is the command's name as typed in the prompt. It must match the filename (without the extension).
 
 BotWave hot-reloads `.cmd` files automatically, re-checking the handlers directory on every command run, so no restart is needed after creating or editing one.
@@ -27,7 +27,7 @@ sudo nano /opt/BotWave/handlers/hello.cmd
 ```
 
 ```
-#!/server/hello
+#!/*/hello
 # hello <word>
 #   Prints "Hello, <word>" with word as the first arg passed
 
@@ -36,7 +36,7 @@ sudo nano /opt/BotWave/handlers/hello.cmd
 
 In this example:
 
-- The shebang on line 1 registers this as a server-side command named `hello`.
+- The shebang on line 1 registers this as a command named `hello`, available on both the local client and the server (`*`).
 - The `#` block right after it is the **help text**. BotWave reads the first consecutive `#` block and uses it in the `help` command output. This block is optional but strongly recommended.
 - `<` runs its arguments in a shell and prints the output.
 - `{BW_ARGV1}` is replaced at runtime with the first argument passed to the command. `BW_ARGV{n}` variables are 0-indexed, but `BW_ARGV1` is the first *user-supplied* argument, not the command name itself (`BW_ARGV0`).
@@ -67,7 +67,7 @@ One-liners work fine for simple cases, but the moment you need conditionals, loo
 
 `/opt/BotWave/handlers/hello.cmd`:
 ```
-#!/server/hello
+#!/*/hello
 # hello <word>
 #   Prints "Hello, <word>" with word as the first arg passed
 
