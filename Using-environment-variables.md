@@ -217,7 +217,9 @@ Here is a full list of every supported variable. The reference table below is sp
 | `CERT_SAN_IP` | str | `127.0.0.1` | no | Subject Alternative Name / IP entry. |
 | `CERT_VALIDITY_DAYS` | int | `365` | no | Certificate validity period in days. |
 | **ALSA** | | | | |
+| `ALSA_INTERFACE` | str | `hw` | no | ALSA interface for loopback capture. |
 | `ALSA_CARD` | str | `BotWave` | no | ALSA soundcard name for loopback capture. |
+| `ALSA_DEVICE` | str | `0` | no | ALSA device id for loopback capture. |
 | `ALSA_RATE` | int | `48000` | no | ALSA capture sample rate in Hz. |
 | `ALSA_CHANNELS` | int | `2` | no | Number of audio channels for ALSA capture. |
 | `ALSA_PERIODSIZE` | int | `1024` | no | ALSA period size in frames. |
