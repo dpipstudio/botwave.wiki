@@ -173,6 +173,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `TALK` | bool | `false` | no | Enable verbose/debug output. |
 | `UPLOAD_DIR` | str | `/opt/BotWave/uploads/` | no | Local directory for files to upload to the server. |
 | `DOWNLOAD_UA` | str | `BotWaveDownloads/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string used for file download requests. |
+| `VCHECK_UA` | str | `BotWaveVCheck/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string for version check requests. |
 | **LOCAL** | | | | |
 | `HOST` | str | `0.0.0.0` | yes | Bound host address (used when running locally with remote command handler). |
 | `REMOTE_CMD_PORT` | int | *(none)* | yes | Port for the remote command handler. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
@@ -192,6 +193,8 @@ Here is a full list of every supported variable. The reference table below is sp
 | `MORSE_FREQUENCY` | int | `700` | no | Tone frequency for Morse audio output in Hz. |
 | `MORSE_SAMPLE_RATE` | int | `48000` | no | Sample rate for Morse WAV output in Hz. |
 | `CMD_INTERPRETER` | str | *(none)* | no | The command interpreter to use for shell and pipe commands (`<`, `\|`) |
+| `DOWNLOAD_UA` | str | `BotWaveDownloads/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string used for file download requests. |
+| `VCHECK_UA` | str | `BotWaveVCheck/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string for version check requests. |
 | **HTTP FILE SERVER** | | | | |
 | `HOST` | str | `0.0.0.0` | yes | Address the HTTP file server binds to. |
 | `FPORT` | int | `9921` | yes | HTTP file server port. |
