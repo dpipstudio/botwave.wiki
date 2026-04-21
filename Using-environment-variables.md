@@ -120,10 +120,12 @@ prompt_text="immutable(BwServer $ )"
 ```
 
 BotWave will, by default, use the `.env` file in the current directory to load variables.  
-A custom path can be used by setting `DOTENV_PATH` in the shell session:
+A custom path can be used by setting `DOTENV_PATH` in the shell session or by using the `--config` flag:
 
 ```bash
 DOTENV_PATH="/opt/BotWave/.env" sudo -E bw-server
+# or
+sudo bw-server --config /opt/BotWave/.env
 ```
 
 > [!WARNING]
@@ -233,7 +235,10 @@ Here is a full list of every supported variable. The reference table below is sp
 | `SSTV_DEFAULT_MODE` | str | *(auto-selected)* | no | Default SSTV encoding mode (e.g. `Robot36`). Auto-selected from image dimensions if unset. |
 | `SSTV_SAMPLE_RATE` | int | `48000` | no | Sample rate for SSTV WAV output in Hz. |
 | **BACKEND (bw_custom)** | | | | |
-| `BWCUSTOM_PATH` | str | *(auto-discovered)* | no | Full path to the `bw_custom` executable. Searched automatically and cached in `backend_path` if unset. |
+| `BACKEND_PATH` | str | *(auto-discovered)* | no | Full path to the backend executable. Searched automatically if unset. |
+| `BACKEND_MIN_FREQ` | int | `76` | The minimum frequency the backend is able to operate on, in MHz. |
+| `BACKEND_MIN_FREQ` | int | `108` | The maximum frequency the backend is able to operate on, in MHz. |
+| `BACKEND_BYPASS_CACHE` | bool | `false` | Set to true to refresh the cached backend path(s). |
 | **CLI / LOGGING** | | | | |
 | `REDACT_IPV4` | bool | `false` | no | Replaces all IPv4 addresses in log output with `[REDACTED]`. |
 | `PROMPT_TEXT` | str | `botwave › ` | no | Text displayed as the CLI prompt. |

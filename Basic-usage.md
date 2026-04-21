@@ -24,10 +24,10 @@ Before starting BotWave, you can configure it with flags. Here are the supported
 
 ### Server
 ```bash
-bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-checks] [--start-asap] [--daemon]
+bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT] [--skip-checks] [--start-asap] [--daemon] [--config CONFIG]
 ```
 
-| Argument       | Default   | Description                                         |
+| Argument       | Default   | Description                                        |
 |--|--|--|
 | `--host`       | 0.0.0.0   | Host address to bind the server to                 |
 | `--port`       | 9938      | Port for the command/control channel               |
@@ -37,13 +37,14 @@ bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT]
 | `--start-asap` | False     | Start broadcasts immediately (may cause desync)    |
 | `--skip-checks`| False     | Skip update checks                                 |
 | `--daemon`     | False     | Run in non-interactive daemon mode                 |
+| `--config`     | None      | Path to a config file to load into environment     |
 
 ### Client
 ```bash
-sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--pk PASSKEY] [--skip-checks] [--talk]
+sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [--pk PASSKEY] [--skip-checks] [--talk] [--config CONFIG]
 ```
 
-| Argument        | Default                  | Description                                        |
+| Argument        | Default                  | Description                                       |
 |--|--|-|
 | `server_host`   | (prompted)               | Hostname or IP of the BotWave server              |
 | `--port`        | 9938                     | Port for the server connection                    |
@@ -52,13 +53,14 @@ sudo bw-client [server_host] [--port PORT] [--fport FPORT] [--upload-dir DIR] [-
 | `--pk`          | None                     | Passkey for server authentication                 |
 | `--skip-checks` | False                    | Skip system requirements checks                   |
 | `--talk`        | False                    | Show *some* debug logs                            |
+| `--config`      | None                     | Path to a config file to load into environment    |
 
 ### Local client
 ```bash
-sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon] [--ws PORT] [--pk PASSKEY] [--talk]
+sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon] [--ws PORT] [--pk PASSKEY] [--talk] [--config CONFIG]
 ```
 
-| Argument         | Default                  | Description                                      |
+| Argument         | Default                  | Description                                     |
 |--|--|--|
 | `--upload-dir`   | /opt/BotWave/uploads     | Directory containing broadcastable files        |
 | `--handlers-dir` | /opt/BotWave/handlers    | Directory containing handler files              |
@@ -67,6 +69,7 @@ sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon]
 | `--ws`           | None                     | Enable WebSocket remote control on this port    |
 | `--pk`           | None                     | Passkey for WebSocket authentication            |
 | `--talk`         | False                    | Show *some* debug logs                          |
+| `--config`       | None                     | Path to a config file to load into environment  |
 
 
 ## Basic Commands
