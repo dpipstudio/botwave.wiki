@@ -213,6 +213,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
 | `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. *(formerly `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING`)* |
 | `REMOTE_CMD_WELCOME` | str | *(none)* | no | Message displayed to clients upon connecting to the remote command handler. |
+| `REMOTE_CMD_PWD_TIMEOUT` | `60` | Seconds before an unauthenticated connection is dropped. |
 | **TLS / CERTIFICATES** | | | | |
 | `TLS_KEY_SIZE` | int | `2048` | no | RSA key size for the auto-generated self-signed certificate. |
 | `CERT_COMMON` | str | `BotWave-Server` | no | Certificate Common Name (CN). |
