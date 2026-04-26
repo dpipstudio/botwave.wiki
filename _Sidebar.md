@@ -9,6 +9,7 @@
 * **[Live broadcasting](https://github.com/dpipstudio/botwave/wiki/Live-broadcasting)**
 * **[Queue system](https://github.com/dpipstudio/botwave/wiki/Queue-system)**
 * **[Automate your setup](https://github.com/dpipstudio/botwave/wiki/Automate-your-setup)**
+* **[Connecting remotely](https://github.com/dpipstudio/botwave/wiki/Connecting-remotely)**
 
 ## Advanced
 * **[Using environment variables](https://github.com/dpipstudio/botwave/wiki/Using-environment-variables)**
