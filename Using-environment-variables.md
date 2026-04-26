@@ -210,7 +210,7 @@ Here is a full list of every supported variable. The reference table below is sp
 | `REMOTE_CMD_PORT` | int | *(none)* | yes | Port the remote command handler listens on. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
 | `HOST` | str | `0.0.0.0` | no | Address the remote command handler binds to. |
 | `PASSKEY` | str | *(none)* | no | Passkey required to authenticate with the remote command handler. |
-| `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|,exit` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
+| `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
 | `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. *(formerly `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING`)* |
 | `REMOTE_CMD_WELCOME` | str | *(none)* | no | Message displayed to clients upon connecting to the remote command handler. |
 | **TLS / CERTIFICATES** | | | | |
