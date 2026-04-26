@@ -33,7 +33,7 @@ bw-server [--host HOST] [--port PORT] [--fport FPORT] [--pk PASSKEY] [--ws PORT]
 | `--port`       | 9938      | Port for the command/control channel               |
 | `--fport`      | 9921      | Port for the file transfer server                  |
 | `--pk`         | None      | Passkey for client authentication                  |
-| `--ws`         | None      | Port for remote WebSocket shell                    |
+| `--rc`         | None      | Enable remote shell access on this port            |
 | `--start-asap` | False     | Start broadcasts immediately (may cause desync)    |
 | `--skip-checks`| False     | Skip update checks                                 |
 | `--daemon`     | False     | Run in non-interactive daemon mode                 |
@@ -66,7 +66,7 @@ sudo bw-local [--upload-dir DIR] [--handlers-dir DIR] [--skip-checks] [--daemon]
 | `--handlers-dir` | /opt/BotWave/handlers    | Directory containing handler files              |
 | `--skip-checks`  | False                    | Skip system requirements checks                 |
 | `--daemon`       | False                    | Run in non-interactive daemon mode              |
-| `--ws`           | None                     | Enable WebSocket remote control on this port    |
+| `--rc`           | None                     | Enable remote shell access on this port         |
 | `--pk`           | None                     | Passkey for WebSocket authentication            |
 | `--talk`         | False                    | Show *some* debug logs                          |
 | `--config`       | None                     | Path to a config file to load into environment  |
