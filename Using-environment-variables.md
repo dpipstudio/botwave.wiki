@@ -244,6 +244,9 @@ Here is a full list of every supported variable. The reference table below is sp
 | `REDACT_IPV4` | bool | `false` | no | Replaces all IPv4 addresses in log output with `[REDACTED]`. |
 | `PROMPT_TEXT` | str | `botwave › ` | no | Text displayed as the CLI prompt. |
 | `HISTORY_PATH` | str | `/opt/BotWave/.history` | no | Path to the CLI command history file. |
+| `LOG_FILE` | str | *(none)* | no | Path to a file where logs will be written. Disabled if not set. |
+| `LOG_TIME` | bool | `false` | no | If `true`, a timestamp is prepended to each log entry. |
+| `LOG_TIME_FORMAT` | str | `%Y-%m-%d %H:%M:%S` | no | Timestamp format used when `LOG_TIME` is enabled. |
 | **USER-AGENTS** | | | | |
 | `VCHECK_UA` | str | `BotWaveVCheck/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string for version check requests. |
 | `DOWNLOAD_UA` | str | `BotWaveDownloads/<version> (+https://github.com/dpipstudio/botwave/)` | no | User-Agent string for file download requests. |
