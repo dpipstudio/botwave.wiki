@@ -17,3 +17,4 @@
 
 ## For Developers
 * **[Integrating custom backends](https://github.com/dpipstudio/botwave/wiki/Integrating-custom-backends)**
+* **[Integrating botwave in your apps](https://github.com/dpipstudio/botwave/wiki/Integrating-botwave-in-your-apps)**
