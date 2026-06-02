@@ -16,4 +16,4 @@
 * **[Creating custom commands](https://github.com/dpipstudio/botwave/wiki/Creating-custom-commands)**
 
 ## For Developers
-* *Work in progress..*
+* **[Integrating custom backends](https://github.com/dpipstudio/botwave/wiki/Integrating-custom-babeknds)**
