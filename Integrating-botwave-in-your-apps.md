@@ -42,57 +42,61 @@ status transaction_id=dashboard_refresh
 > [!NOTE]
 > `transaction_id` works with any command. It's not limited to query-type commands. You can tag `start`, `stop`, or anything else if you want to correlate their output.
 
+### End marker
+
+When BotWave finishes processing a tagged command, it sends a dedicated end marker:
+
+```
+ENDtransaction_id=my_request_1
+```
+
+This is a log that signals the command's output is fully flushed.
+
 ### Collecting the response
 
-The simplest approach: collect all incoming messages that contain your `transaction_id`, and stop after a short idle window (i.e. once no new tagged lines have arrived for a bit). [BWSC](https://github.com/douxxtech/bwsc) uses exactly this pattern in its `--command` mode:
+Listen for tagged lines and resolve once you see the end marker. [BWSC](https://github.com/douxxtech/bwsc) uses exactly this pattern in its `--command` mode:
 
 ```js
 generateTransactionId() {
     return `bwsc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-async runCommand(command, timeoutSecs) {
+async runCommand(command) {
     const txId = this.generateTransactionId();
     const taggedCommand = `${command} transaction_id=${txId}`;
-    const timeoutMs = parseFloat(timeoutSecs) * 1000;
+    const endMarker = `ENDtransaction_id=${txId}`;
 
     return new Promise((resolve) => {
-        let idleTimer = null;
         const output = [];
-
-        const resetTimer = () => {
-            if (idleTimer) clearTimeout(idleTimer);
-            idleTimer = setTimeout(() => {
-                this.ws.close(1000, 'done');
-                this.ws.on('close', () => resolve(output));
-            }, timeoutMs);
-        };
+        const originalHandle = this.handleMessage.bind(this);
 
         this.handleMessage = (message) => {
             if (message.includes(txId)) {
+                if (message.trim() === endMarker) {
+                    this.handleMessage = originalHandle;
+                    this.ws.close(1000, 'done');
+                    this.ws.on('close', () => resolve(output));
+                    return;
+                }
+
                 output.push(message);
                 const cleaned = message.replace(`transaction_id=${txId}`, '').trimEnd();
                 console.log(this.colorizeMessage(cleaned));
-                resetTimer();
             }
         };
 
         this.ws.send(taggedCommand);
-        resetTimer();
     });
 }
 ```
 
-Every time a tagged line arrives, the idle timer resets. Once nothing new comes in for `timeoutMs`, the promise resolves with everything collected.
-
-> [!TIP]
-> BWSC defaults to 500ms (`-t 0.5`). That's a good starting point, but you can tune it lower (200ms) for snappier polling or higher on slow or busy setups.
+Once the end marker arrives, the promise resolves with everything collected. No timers, no guessing.
 
 You can use BWSC's `--command` mode directly from the shell to query BotWave without writing any code:
 
 ```bash
-bwsc 192.168.1.10:9939 MyPass --command "status"
-bwsc 192.168.1.10:9939 MyPass --command "lf" -t 0.3
+bwsc 192.168.1.10 --command "status"
+bwsc 192.168.1.10 --command "lf"
 ```
 
 ## Parsing responses
@@ -179,18 +183,24 @@ async function connect() {
     return ws;
 }
 
-async function query(ws, command, idleMs = 400) {
+async function query(ws, command) {
     const txId = `poll_${Date.now()}`;
+    const endMarker = `ENDtransaction_id=${txId}`;
+
     return new Promise((resolve) => {
         const lines = [];
-        let timer = setTimeout(() => { ws.removeListener('message', handler); resolve(lines); }, idleMs);
 
         function handler(data) {
             const raw = data.toString();
-            if (!raw.includes(`transaction_id=${txId}`)) return;
+            if (!raw.includes(txId)) return;
+
+            if (raw.trim() === endMarker) {
+                ws.removeListener('message', handler);
+                resolve(lines);
+                return;
+            }
+
             lines.push(raw.replace(/\s*transaction_id=\S+/, '').trim());
-            clearTimeout(timer);
-            timer = setTimeout(() => { ws.removeListener('message', handler); resolve(lines); }, idleMs);
         }
 
         ws.on('message', handler);
@@ -252,20 +262,20 @@ async def connect():
 
     return ws
 
-async def query(ws, command, idle_ms=400):
+async def query(ws, command):
     tx_id = f"py_{int(time.time() * 1000)}"
+    end_marker = f"ENDtransaction_id={tx_id}"
     lines = []
 
     await ws.send(f"{command} transaction_id={tx_id}")
 
-    try:
-        while True:
-            raw = await asyncio.wait_for(ws.recv(), timeout=idle_ms / 1000)
-            if f"transaction_id={tx_id}" in raw:
-                clean = re.sub(r'\s*transaction_id=\S+', '', raw).strip()
-                lines.append(clean)
-    except asyncio.TimeoutError:
-        pass
+    async for raw in ws:
+        if f"transaction_id={tx_id}" not in raw:
+            continue
+        if raw.strip() == end_marker:
+            break
+        clean = re.sub(r'\s*transaction_id=\S+', '', raw).strip()
+        lines.append(clean)
 
     return lines
 
@@ -305,14 +315,14 @@ Not everything needs a `transaction_id`. For fire-and-forget commands, just send
 
 ```js
 ws.send('start mysong.wav 90.5');
-ws.send('queue + another.wav');
+ws.send('queue +another.wav');
 ws.send('stop');
 ```
 
 Or via BWSC's `--fire` flag:
 
 ```bash
-bwsc 192.168.1.10:9939 MyPass --fire "start mysong.wav 90.5"
+bwsc 192.168.1.10 --fire "start mysong.wav 90.5"
 ```
 
 The log output from those commands will still arrive via the general message stream. If you have a global message listener, you'll see them, you just won't be able to tie them back to a specific call without the tag.
