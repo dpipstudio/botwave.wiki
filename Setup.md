@@ -8,7 +8,7 @@ Before we dive in, a couple of things worth knowing:
 
 ## Installation
 
-BotWave has an automatic install script for Debian-based systems (Raspberry Pi OS, Ubuntu, etc.).
+BotWave has an automatic install script for Linux systems (Raspberry Pi OS, Ubuntu, etc.).
 
 ```bash
 curl -sSL https://botwave.dpip.lol/install | sudo bash
@@ -32,8 +32,6 @@ curl -sSL https://botwave.dpip.lol/install | sudo bash
 | `client` | You have a Raspberry Pi and want to broadcast (with or without a server) |
 | `server` | You have a non-Pi machine that will manage other Pis |
 | `both` | You want to run both on the same machine |
-
-> Not on a Debian-based system? Check the [Manual Installation](https://none.com) guide.
 
 > [!NOTE]
 > Alternatively, if you don't want to use our services, for privacy or unavailability reasons, you can either directly download the file from the GitHub repo: [`install.sh`](https://github.com/dpipstudio/botwave/blob/main/scripts/install.sh), or directly replace `[...]botwave.dpip.lol[...]` with `https://raw.githubusercontent.com/dpipstudio/botwave/refs/heads/main/scripts/install.sh` in the install url.
