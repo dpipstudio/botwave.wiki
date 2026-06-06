@@ -22,6 +22,7 @@ The filename determines **when** the handler runs, and the extension determines 
 | Prefix | Triggers when... |
 |--|--|
 | `s_onready` | The server has fully started |
+| `s_onexit` | The server will exit |
 | `s_onstart` | A broadcast starts on any client |
 | `s_onstop` | A broadcast stops on any client |
 | `s_onconnect` | A client connects to the server |
@@ -34,6 +35,7 @@ The filename determines **when** the handler runs, and the extension determines 
 | Prefix | Triggers when... |
 |--|--|
 | `l_onready` | The local client has fully started |
+| `l_onexit` | The local client will exit |
 | `l_onstart` | A broadcast starts |
 | `l_onstop` | A broadcast stops |
 | `l_onwsjoin` | Someone connects via WebSocket remote shell |
