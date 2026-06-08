@@ -313,4 +313,4 @@ Your station will now start automatically on boot, sync music, and broadcast con
 > Start small: get a simple handler working first, then add autorun, then combine them. Building up gradually is much easier than trying to configure everything at once.
 
 > [!NOTE]
-> Want to see a real-world automation example? Check out our cloud install system on [Google Shell](https://shell.cloud.google.com/cloudshell/open?cloudshell_git_repo=https://github.com/dpipstudio/botwave&cloudshell_tutorial=misc_doc/google-shell.md&show=terminal) or [GitHub Codespaces](https://codespaces.new/dpipstudio/botwave).
+> Want to see a real-world automation example? Check out the [WebSocket To TCP](https://github.com/douxxtech/bw_wtt) project and its BotWave implementation.
