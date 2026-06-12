@@ -149,6 +149,7 @@ Here is a full list of every supported variable, organized by component.
 | `SKIP_CHECKS` | bool | `false` | no | Skip the different startup checks. |
 | `EXTRA_ALLOWED_DIRS` | str | The process PWD | no | `:`-separated extra directories allowed for file reads. |
 | `HANDLERS_DIR` | str | `/opt/BotWave/handlers/` | no | Directory where `.hdl` and `.shdl` handler files are loaded from. |
+| `ALLOW_PROTO_MISMATCH` | bool | `false` | no | Skip strict protocol version matching between client and server. |
 | `DEFAULT_FREQ` | int | `90` | no | Default FM broadcast frequency in MHz. |
 | `DEFAULT_PI` | str | `FFFF` | no | Default RDS Programme Identifier code. |
 | `DEFAULT_PS` | str | `BotWave` | no | Default RDS Programme Service name (max 8 characters). |
