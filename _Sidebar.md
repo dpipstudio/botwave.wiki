@@ -18,3 +18,4 @@
 ## For Developers
 * **[Integrating custom backends](https://github.com/dpipstudio/botwave/wiki/Integrating-custom-backends)**
 * **[Integrating botwave in your apps](https://github.com/dpipstudio/botwave/wiki/Integrating-botwave-in-your-apps)**
+* **[Creating a plugin](https://github.com/dpipstudio/botwave/wiki/Creating-a-plugin.md)**
