@@ -169,7 +169,8 @@ Here is a full list of every supported variable, organized by component.
 | **Remote Command Handler** | | | | |
 | `REMOTE_CMD_PORT` | int | *(none)* | yes | Port the remote command handler listens on. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
 | `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
-| `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. *(formerly `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING`)* |
+| `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. |
+| `INTERPOLATE_REMOTE` | bool | `false` | no | Allow environment variables interpolation in remote commands. |
 | `REMOTE_CMD_WELCOME` | str | *(none)* | no | Message displayed to clients upon connecting to the remote command handler. |
 | `REMOTE_CMD_PWD_TIMEOUT` | int | `60` | no | Seconds before an unauthenticated connection is dropped. |
 | `ISOLATE_REMOTE` | bool | `true` | no | If true, output from a remotely executed command is sent only to the client that triggered it. Still logged to stdout and log files regardless. |
@@ -228,7 +229,8 @@ Here is a full list of every supported variable, organized by component.
 | **Remote Command Handler** | | | | |
 | `REMOTE_CMD_PORT` | int | *(none)* | yes | Port the remote command handler listens on. Disabled if not set. *(formerly `WS_CMD_PORT`)* |
 | `REMOTE_BLOCKED_CMD` | str | `get,set,<,\|` | no | Comma-separated list of commands blocked over remote connection. *(formerly `WS_BLOCKED_CMD`)* |
-| `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. *(formerly `ALLOW_WS_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING`)* |
+| `ALLOW_REMOTE_BLOCKED_COMMANDS_I_KNOW_WHAT_IM_DOING` | bool | `false` | no | Bypasses the blocked command list. Grants full remote shell access. Use only in isolated/trusted environments. |
+| `INTERPOLATE_REMOTE` | bool | `false` | no | Allow environment variables interpolation in remote commands. |
 | `REMOTE_CMD_WELCOME` | str | *(none)* | no | Message displayed to clients upon connecting to the remote command handler. |
 | `REMOTE_CMD_PWD_TIMEOUT` | int | `60` | no | Seconds before an unauthenticated connection is dropped. |
 | `ISOLATE_REMOTE` | bool | `true` | no | If true, output from a remotely executed command is sent only to the client that triggered it. Still logged to stdout and log files regardless. |
